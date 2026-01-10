@@ -12,9 +12,9 @@ export class AuthService {
 
 
     async register(username:string , email: string , password: string ){
-        const hashedPassowrd = await bcrypt.hash(password , 10);
+        const hashePassword = await bcrypt.hash(password , 10);
 
-        return this.usersService.create({username , email, password: hashedPassowrd});
+        return this.usersService.create({username , email, password: hashePassword});
     }
 
 

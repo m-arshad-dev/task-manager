@@ -2,4 +2,4 @@ import { Injectable } from "@nestjs/common";
 import { AuthGuard } from "@nestjs/passport";
 
 @Injectable()
-export class JwtAtuhGuard extends AuthGuard(){}
+export class JwtAuthGuard extends AuthGuard('jwt'){}
