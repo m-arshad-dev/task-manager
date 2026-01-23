@@ -4,6 +4,7 @@ import { Task } from './enttities/task.entity';
 import { UpdateTaskDto } from './dto/update-task.dto';
 import { BoardsService } from 'src/boards/boards.service';
 
+
 @Injectable()
 export class TasksService {
 constructor(private boardsService: BoardsService){}
@@ -31,9 +32,27 @@ constructor(private boardsService: BoardsService){}
         return task;
     }
 
-    findAll(userId: number , boardId: number): Task[]{
+    findAll(userId: number ,
+         boardId: number,
+         filters?: {status?: string; search?: string}
+
+    ): Task[]{
         this.checkBoardOwnnerShip(userId , boardId)
-        return this.tasks.filter(task => task.userId ===userId && task.boardId === boardId  ) ;
+        let tasks = this.tasks.filter(task => task.userId ===userId && task.boardId === boardId  ) ;
+        
+        if(filters?.status){
+            tasks = tasks.filter(task => task.status === filters.status);
+        }
+        const search = filters?.search;
+
+        if (search) {
+        tasks = tasks.filter(task =>
+            task.title.toLowerCase().includes(search.toLowerCase())
+        );
+        }
+
+
+        return tasks;
     }
 
     findONe(userId: number ,boardId:number, id: number ): Task {

@@ -1,8 +1,9 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.deto';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { FilterTaskDto } from './dto/filter-tasks.dto';
 @Controller('tasks')
 @UseGuards(JwtAuthGuard)
 export class TasksController {
@@ -15,8 +16,12 @@ export class TasksController {
   }
 
   @Get()
-  findAll(@Req() req: any , @Param('boardId') boardId: string) {
-    return this.tasksService.findAll(req.user.userId, +boardId);
+  findAll(@Req() req: any ,
+   @Param('boardId') 
+   boardId: string,
+   @Query() filterDto: FilterTaskDto,
+  ) {
+    return this.tasksService.findAll(req.user.userId, +boardId , filterDto);
   }
 
 
